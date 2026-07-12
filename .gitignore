@@ -1,0 +1,39 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE config
+.vscode/
+.idea/
+
+# Local databases and backups
+database/bot.db
+database/backups/
+
+# Raw/processed assets downloads
+downloads/
+raw/
+processed/
+
+# Text logs
+logs/
+*.log
+
+# Extracted reports
+reports/
+
+# Playwright browser profiles & session data (CRITICAL: contains cookies/logins)
+profiles/
+
+# Local configurations containing API keys
+config/*.json
+config/keys.json
+credentials.json
