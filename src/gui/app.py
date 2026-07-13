@@ -13,6 +13,8 @@ from src.gui.history_view import HistoryView
 from src.gui.analytics_view import AnalyticsView
 from src.gui.settings_view import SettingsView
 from src.gui.logs_view import LogsView
+from src.gui.explainer_view import ExplainerView
+from src.gui.reply_queue_view import ReplyQueueView
 
 logger = logging.getLogger("AmazonPinterestBot")
 
@@ -68,12 +70,14 @@ class MainWindow(ctk.CTk):
         # Navigation menu items
         self.nav_buttons = {}
         nav_items = [
-            ("Dashboard", "📊 Dashboard Console"),
+            ("Dashboard",    "📊 Dashboard Console"),
             ("Posting Queue", "📋 Posting Queue"),
-            ("History Log", "📂 Campaign History"),
-            ("Analytics", "📈 Stats & Analytics"),
-            ("Settings", "⚙️ Configurations"),
-            ("Logs", "📋 System Console Logs")
+            ("History Log",   "📂 Campaign History"),
+            ("Analytics",     "📈 Stats & Analytics"),
+            ("Explainer",     "🎬 GitHub Explainer"),
+            ("Reply Queue",   "💬 Reply Queue"),
+            ("Settings",      "⚙️ Configurations"),
+            ("Logs",          "📋 System Console Logs")
         ]
 
         nav_list_frame = ctk.CTkFrame(sidebar, fg_color="transparent")
@@ -96,7 +100,7 @@ class MainWindow(ctk.CTk):
             self.nav_buttons[name] = btn
 
         # Footer
-        footer = ctk.CTkLabel(sidebar, text="v3.0.0 Plugin Build", font=FONT_SMALL, text_color=TEXT_MUTED)
+        footer = ctk.CTkLabel(sidebar, text="v4.0.0 AI Content Studio", font=FONT_SMALL, text_color=TEXT_MUTED)
         footer.pack(side="bottom", pady=20)
 
     def _create_content_container(self):
@@ -106,12 +110,14 @@ class MainWindow(ctk.CTk):
         self.container.grid_rowconfigure(0, weight=1)
 
         self.view_classes = {
-            "Dashboard": DashboardView,
+            "Dashboard":    DashboardView,
             "Posting Queue": QueueView,
-            "History Log": HistoryView,
-            "Analytics": AnalyticsView,
-            "Settings": SettingsView,
-            "Logs": LogsView
+            "History Log":  HistoryView,
+            "Analytics":    AnalyticsView,
+            "Explainer":    ExplainerView,
+            "Reply Queue":  ReplyQueueView,
+            "Settings":     SettingsView,
+            "Logs":         LogsView
         }
 
     def select_frame(self, name):
@@ -159,8 +165,10 @@ class MainWindow(ctk.CTk):
             ("<Control-Key-2>", "Posting Queue"),
             ("<Control-Key-3>", "History Log"),
             ("<Control-Key-4>", "Analytics"),
-            ("<Control-Key-5>", "Settings"),
-            ("<Control-Key-6>", "Logs")
+            ("<Control-Key-5>", "Explainer"),
+            ("<Control-Key-6>", "Reply Queue"),
+            ("<Control-Key-7>", "Settings"),
+            ("<Control-Key-8>", "Logs")
         ]
         for keysym, target_name in shortcuts:
             self.bind(keysym, lambda e, name=target_name: self.select_frame(name))
