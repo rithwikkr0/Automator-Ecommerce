@@ -34,15 +34,30 @@ graph TD
 
 ## 🔥 Key Features
 
+### Platform Automation
 - 🛒 **Decoupled Job Campaigns**: Import entire Amazon carts. Scraping, affiliate mapping, AI content generation, graphic rendering, and publishing are executed in decoupled, modular steps.
-- 🎨 **Pillow Creative Studio**: Automatically autocrops raw images, compiles multi-image grids, pads vertical `1000x1500` templates, overlay cards, and compiles stunning Reels or shorts.
-- 🤖 **Multi-Provider AI Copywriter**: Connects natively to OpenAI (GPT-4), Google Gemini (Gemini Pro), or local offline model inference via Ollama.
-- 📅 **True Native Platform Scheduling**: Automatically toggles the **native scheduling options** inside Pinterest, Instagram Studio, and YouTube Studio interfaces. No external API limits or app-side polling required.
+- 📅 **True Native Platform Scheduling**: Automatically toggles the **native scheduling options** inside Pinterest, Instagram Studio, and YouTube Studio interfaces. No external API limits.
 - 🚀 **Smart Browser Profiling & Persistence**: Locks active Chrome/Edge profiles via symbolic junctions to reuse active login sessions, bypass cookies, and avoid headless verification blocks.
-- 🚦 **Staggered & Randomized Scheduling**: Automatically spaces schedules sequentially starting from current time + a randomized delay (e.g. 45 to 80 minutes) to prevent spam flags.
-- 📡 **Offline Resiliency & Backups**: Dynamic connectivity listeners pause scheduling when internet connection drops and resume safely. Database manager executes rolling backup points on every change.
+- 🚦 **Staggered & Randomized Scheduling**: Automatically spaces schedules (45–80 min gaps) to prevent spam flags.
+- 📡 **Offline Resiliency & Backups**: Dynamic connectivity listeners pause scheduling when internet drops and resume safely. Rolling SQLite backup on every change.
+
+### 🎬 AI Content Studio (NEW)
+- 🎥 **Multi-Duration Reels**: Generates **3 unique videos per product** — 15s hook, 30s standard, 60s deep-dive — each with a unique slide plan, theme, and narration.
+- 🤖 **AI Script Generator**: Structured Hook → Problem → Solution → Features → Price → CTA scripts via **Ollama (offline/free)**, Google Gemini, or OpenAI. Falls back to smart template if AI unavailable.
+- 🗣️ **Local TTS Narration**: **Piper TTS** (neural, 100% offline) → gTTS fallback → pyttsx3 SAPI fallback → silent. Zero recurring costs.
+- 🎨 **Ken Burns Effects**: Per-slide zoom/pan/tilt with 5 preset presets (subtle zoom, pan right/left, slow zoom-out, tilt down) — no consecutive repeats.
+- ✂️ **Unique xfade Transitions**: Rotating pool of `fade`, `wipeleft`, `slideleft`, `smoothup`, `distance` per cut.
+- 🖼️ **Up to 10 Product Images**: Automatically deduplicates, shuffles, and distributes images across slides — no consecutive repeats.
+- ⭐ **Social Proof Slide**: Animated star ratings + review count slide for 60s reels.
+- 💬 **Safe Comment Reply Queue**: Detects purchase-intent comments (`"link?"`, `"where to buy?"`) and queues a manually-reviewed reply — never auto-sends unsolicited DMs.
+
+### Creative Tools
+- 🎨 **8 Dynamic PIL Themes**: Modern Tech, Luxury, Dark Mode, Bright, Premium, Lifestyle, Clean White, Minimal — chosen per reel.
+- 🏷️ **Animated Overlays**: Price badges, discount banners, feature popups, star ratings, progress bars.
+- 📝 **Multi-Provider AI Copywriter**: Google Gemini (Gemini 2.5 Flash), OpenAI (GPT-4), or local **Ollama (Llama 3.1 / Qwen)** — all free/open-source options available.
 
 ---
+
 
 ## 📂 Codebase Directory Structure
 

@@ -23,6 +23,7 @@ from src.plugins.ai.providers import GeminiProvider, OpenAIProvider, OllamaProvi
 from src.downloader.image_downloader import download_raw_image, process_product_image, download_image_to_path
 from src.downloader.pin_designer import generate_dynamic_pin
 from src.downloader.reel_designer import create_instagram_reel
+from src.downloader.multi_reel_engine import create_all_reels
 
 logger = logging.getLogger("AmazonPinterestBot")
 
@@ -632,25 +633,52 @@ class QueueManager:
                 self._log(f"{status_text} {percent}%")
                 with open(logs_path, "a", encoding="utf-8") as lf:
                     lf.write(f"[{datetime.now()}] {status_text} {percent}%\n")
-            
-            with open(logs_path, "a", encoding="utf-8") as lf:
-                lf.write(f"[{datetime.now()}] Rendering dynamic slideshow video...\n")
 
-            create_instagram_reel(
-                downloaded_paths,
-                pin_data.get("title", ""),
-                product.get("brand", "Exclusive"),
-                product.get("price", 0.0),
-                rating,
-                discount,
-                category,
-                marketplace,
-                badge_style,
-                music_path,
-                reel_path,
-                features=features,
-                progress_callback=reel_progress
+            with open(logs_path, "a", encoding="utf-8") as lf:
+                lf.write(f"[{datetime.now()}] Generating AI-narrated multi-duration reels (15s / 30s / 60s)...\n")
+
+            # Retrieve AI settings for narration script generation
+            ai_provider_name = self.db.get_setting(profile, "ai_provider", "Gemini")
+            ai_key_for_reel   = self.db.get_setting(profile, ai_provider_name.lower() + "_api_key", "")
+            reel_model_name   = self.db.get_setting(profile, "ai_model", "gemini-2.5-flash")
+            reel_api_base     = self.db.get_setting(profile, "openai_api_base", "")
+
+            ai_provider_for_reel = None
+            if ai_provider_name == "Gemini":
+                ai_provider_for_reel = GeminiProvider()
+            elif ai_provider_name == "OpenAI":
+                ai_provider_for_reel = OpenAIProvider()
+            elif ai_provider_name == "Ollama":
+                ai_provider_for_reel = OllamaProvider()
+
+            reel_results = create_all_reels(
+                img_paths=downloaded_paths,
+                product={
+                    **product,
+                    "title": pin_data.get("title", product.get("title", "")),
+                    "features": features,
+                },
+                music_path=music_path,
+                output_folder=os.path.dirname(reel_path),
+                ai_provider=ai_provider_for_reel,
+                api_key=ai_key_for_reel,
+                model_name=reel_model_name,
+                api_base=reel_api_base,
+                badge_style=badge_style,
+                marketplace=marketplace,
+                progress_callback=reel_progress,
             )
+
+            # Use the 30s reel as primary (existing reel_path column)
+            generated_reel = reel_results.get("reel30") or reel_results.get("reel15") or reel_path
+            if generated_reel and os.path.isfile(generated_reel):
+                reel_path = generated_reel
+
+            with open(logs_path, "a", encoding="utf-8") as lf:
+                r15 = '✓' if reel_results.get('reel15') else '✗'
+                r30 = '✓' if reel_results.get('reel30') else '✗'
+                r60 = '✓' if reel_results.get('reel60') else '✗'
+                lf.write(f"[{datetime.now()}] Reels: 15s={r15} 30s={r30} 60s={r60}\n")
             
             with open(logs_path, "a", encoding="utf-8") as lf:
                 lf.write(f"[{datetime.now()}] Asset generation rendering complete. Updating queue tables...\n")
